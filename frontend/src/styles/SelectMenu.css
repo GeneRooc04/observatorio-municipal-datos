@@ -1,0 +1,106 @@
+.select-menu {
+  position: relative;
+  width: 100%;
+}
+
+.select-menu-trigger {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: var(--radius-input);
+  border: 1px solid rgba(31, 49, 64, 0.2);
+  background: #fff;
+  color: var(--navy-900);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-menu-trigger:focus-visible,
+.select-menu-trigger[aria-expanded='true'] {
+  outline: 2px solid var(--cyan-300);
+  outline-offset: 2px;
+  border-color: var(--cyan-300);
+}
+
+.select-menu-trigger.is-placeholder {
+  color: var(--color-neutral-text);
+}
+
+.select-menu-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-menu-trigger svg {
+  flex: 0 0 auto;
+  color: var(--navy-900);
+}
+
+/* Campo oculto: solo sirve para que el navegador exija una selección. */
+.select-menu .select-menu-validation {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.select-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid rgba(31, 49, 64, 0.15);
+  border-radius: var(--radius-control);
+  box-shadow: 0 12px 28px rgba(31, 49, 64, 0.18);
+}
+
+.select-menu-list.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+  box-shadow: 0 -12px 28px rgba(31, 49, 64, 0.18);
+}
+
+.select-menu-option {
+  padding: 8px 10px;
+  border-radius: var(--radius-input);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.select-menu-option.is-active {
+  background-color: var(--color-neutral-bg);
+}
+
+.select-menu-option.is-selected {
+  font-weight: 700;
+  color: var(--olive-800);
+}
+
+/* Variante del perfil: mismo aspecto que .profile-edit-input */
+.select-menu.is-profile .select-menu-trigger {
+  padding: 8px 10px;
+  font-weight: 600;
+}

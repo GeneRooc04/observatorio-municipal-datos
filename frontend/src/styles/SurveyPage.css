@@ -1,0 +1,262 @@
+/* Páginas públicas (encuesta y formularios) que se muestran en los iframes del
+   sitio de la municipalidad: usan Poppins, la misma fuente de ese sitio. */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+.survey-shell {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  /* Fondo de la tarjeta de la encuesta */
+  --survey-bg: #1d2327;
+  --survey-surface: #43444a;
+  --survey-option-bg: #2b3338;
+  --survey-border: #abadb3;
+  --survey-text-muted: rgba(255, 255, 255, 0.75);
+  --survey-accent: #ba0911;
+  --survey-accent-hover: #950710;
+  --survey-option-accent: #26a3b8;
+  background-color: #0d0c12;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.survey-card {
+  width: min(100%, 560px);
+  border-radius: 16px;
+  background-color: var(--survey-bg);
+  border: 1px solid var(--survey-border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.survey-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.survey-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-control);
+  flex: 0 0 auto;
+}
+
+.survey-badge-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.survey-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.survey-header p {
+  margin: 4px 0 0;
+  color: var(--survey-text-muted);
+  font-size: 14px;
+}
+
+.survey-status,
+.survey-empty {
+  color: #fff;
+  display: grid;
+  gap: 16px;
+}
+
+.survey-shell .alert-success {
+  background-color: var(--survey-option-bg);
+  border: 1px solid var(--survey-border);
+  color: var(--survey-option-accent);
+}
+
+.survey-shell .alert-error {
+  /* Solo el ícono y el texto, sin caja: un rojo claro que se lee sobre el fondo oscuro */
+  background-color: transparent;
+  padding: 0;
+  color: #f28b82;
+}
+
+.survey-shell .alert + .pforms-list {
+  margin-top: 16px;
+}
+
+.survey-question {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.survey-context {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--survey-bg);
+  border: 1px solid var(--survey-border);
+  color: var(--survey-option-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.survey-question h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.survey-options {
+  display: grid;
+  gap: 12px;
+}
+
+.survey-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--survey-border);
+  background-color: var(--survey-option-bg);
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: #fff;
+  resize: vertical;
+}
+
+.survey-textarea::placeholder {
+  color: var(--survey-text-muted);
+}
+
+.survey-textarea:focus {
+  outline: none;
+  border-color: var(--survey-option-accent);
+  /* Suma 1px al borde sin mover el texto, igual que en el login. */
+  box-shadow: inset 0 0 0 1px var(--survey-option-accent);
+}
+
+.survey-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--survey-border);
+  background-color: var(--survey-option-bg);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.survey-option:hover {
+  border-color: var(--survey-option-accent);
+}
+
+.survey-option:has(input:focus-visible) {
+  outline: 2px solid var(--cyan-300);
+  outline-offset: 2px;
+}
+
+.survey-option input {
+  margin-top: 4px;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--survey-option-accent);
+}
+
+.survey-option span {
+  color: #fff;
+  line-height: 1.55;
+}
+
+.survey-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.survey-primary-button,
+.survey-secondary-button {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.survey-primary-button {
+  border: 0;
+  background-color: var(--survey-accent);
+  color: #fff;
+}
+
+.survey-primary-button:hover:not(:disabled) {
+  background-color: var(--survey-accent-hover);
+}
+
+.survey-primary-button:disabled {
+  background-color: var(--color-neutral-bg);
+  color: var(--color-neutral-text);
+  cursor: not-allowed;
+}
+
+.survey-secondary-button {
+  border: 1px solid var(--survey-border);
+  background-color: transparent;
+  color: #fff;
+}
+
+.survey-secondary-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 480px) {
+  .survey-shell {
+    padding: 12px;
+  }
+
+  .survey-card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .survey-header {
+    align-items: flex-start;
+  }
+
+  .survey-question h2 {
+    font-size: 18px;
+  }
+
+  .survey-actions {
+    flex-direction: column;
+  }
+
+  .survey-primary-button,
+  .survey-secondary-button {
+    width: 100%;
+  }
+}

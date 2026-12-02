@@ -1,0 +1,22 @@
+# Publicación del Observatorio con Apache cuando el proyecto completo está
+# dentro de una carpeta pública (htdocs). Solo se entrega:
+#   - la página compilada (frontend/dist)
+#   - la API, que se reenvía al backend Node en el puerto 3000
+# Todo lo demás (.env, backend, .git, código fuente) nunca se entrega.
+
+# Sin mod_rewrite no hay forma segura de publicar: se bloquea todo.
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # API -> backend (requiere mod_proxy y mod_proxy_http activos en httpd.conf)
+  RewriteRule ^api/(.*)$ http://127.0.0.1:3000/api/$1 [P,L]
+
+  # Cualquier otra ruta se busca dentro de frontend/dist; así nunca se
+  # alcanzan archivos fuera de esa carpeta.
+  RewriteCond %{REQUEST_URI} !/frontend/dist/
+  RewriteRule ^(.*)$ frontend/dist/$1 [L]
+</IfModule>

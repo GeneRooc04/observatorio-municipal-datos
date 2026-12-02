@@ -1,0 +1,9 @@
+# Se copia a dist/ al compilar. La página es una sola aplicación: las rutas
+# como /encuesta o /admin/panel no son archivos, así que se responde index.html
+# y la aplicación decide qué mostrar.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
